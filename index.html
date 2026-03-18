@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Técnico · Todos Contra Todos</title>
+  <style>
+    :root{
+      --bg:#050608;
+      --bg2:#0c1118;
+      --card:#11141a;
+      --line:#252a35;
+      --text:#f5f7fb;
+      --muted:#98a2b3;
+      --green:#00c853;
+      --green2:#00e676;
+      --gold:#ffd54f;
+      --shadow:0 22px 45px rgba(0,0,0,.55);
+      --radius:18px;
+      --font:system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:
+        radial-gradient(circle at top, #1a2330 0, #06080c 45%, #020308 100%);
+      -webkit-font-smoothing:antialiased;
+    }
+    .page{
+      max-width:1200px;
+      margin:0 auto;
+      padding:22px 16px 46px;
+    }
+    .badge{
+      display:inline-flex;
+      flex-wrap:wrap;
+      gap:8px;
+      align-items:center;
+      padding:8px 14px;
+      border-radius:999px;
+      color:var(--green2);
+      border:1px solid rgba(0,200,83,.45);
+      background:linear-gradient(90deg, rgba(0,200,83,.16), rgba(0,200,83,.03));
+      font-size:.84rem;
+      margin-bottom:12px;
+    }
+    h1,h2,h3{margin:0 0 8px}
+    h1{
+      font-size:2rem;
+      text-transform:uppercase;
+      letter-spacing:.04em;
+      color:var(--green2);
+    }
+    p{
+      margin:4px 0 10px;
+      color:var(--muted);
+      line-height:1.35;
+      font-size:.94rem;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:20px;
+      margin-top:16px;
+    }
+    @media(max-width:980px){.grid{grid-template-columns:1fr}}
+    .card{
+      background:
+        radial-gradient(circle at top left, rgba(0,200,83,.12), transparent 55%),
+        var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow), inset 0 0 0 1px rgba(255,255,255,.03);
+      padding:18px;
+      overflow:hidden;
+      position:relative;
+      margin-top:16px;
+    }
+    .card:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:radial-gradient(circle at top right, rgba(255,255,255,.06), transparent 60%);
+      opacity:.45;
+      pointer-events:none;
+    }
+    .card-header{
+      position:relative;
+      z-index:1;
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+    .pill{
+      border-radius:999px;
+      padding:4px 10px;
+      font-size:.76rem;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,.12);
+      white-space:nowrap;
+    }
+    .pairs-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+      position:relative;
+      z-index:1;
+    }
+    @media(max-width:780px){.pairs-grid{grid-template-columns:1fr}}
+    .team-card{
+      border:1px solid rgba(255,255,255,.08);
+      background:linear-gradient(140deg, rgba(255,255,255,.03), rgba(0,0,0,.35));
+      border-radius:14px;
+      padding:12px 13px;
+    }
+    .team-n{
+      color:var(--green2);
+      font-size:.78rem;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      margin-bottom:4px;
+      font-weight:800;
+    }
+    .team-name{
+      font-size:1rem;
+      font-weight:700;
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      position:relative;
+      z-index:1;
+      font-size:.84rem;
+    }
+    thead{background:rgba(255,255,255,.03)}
+    th,td{
+      padding:8px 8px;
+      text-align:center;
+      border-bottom:1px solid rgba(255,255,255,.05);
+      vertical-align:middle;
+    }
+    th{
+      color:var(--muted);
+      font-size:.76rem;
+      text-transform:uppercase;
+      letter-spacing:.05em;
+    }
+    td.label, th.label{text-align:left}
+    .table-wrap{overflow-x:auto}
+    input.score{
+      width:54px;
+      padding:6px 6px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(2,4,8,.9);
+      color:var(--text);
+      text-align:center;
+      outline:none;
+      font-size:.83rem;
+    }
+    input.score:focus{
+      border-color:rgba(0,200,83,.85);
+      box-shadow:0 0 0 1px rgba(0,200,83,.4);
+    }
+    .mini{
+      color:var(--muted);
+      font-size:.78rem;
+    }
+    .winner{
+      background:linear-gradient(180deg, rgba(255,213,79,.16), rgba(255,213,79,.04));
+      border:1px solid rgba(255,213,79,.35);
+      color:#fff5cc;
+      border-radius:14px;
+      padding:12px 14px;
+      margin-top:12px;
+      position:relative;
+      z-index:1;
+    }
+    .winner strong{
+      display:block;
+      color:var(--gold);
+      font-size:1rem;
+      margin-top:4px;
+    }
+    .rank-1{background:rgba(255,213,79,.12)!important}
+    .rank-2{background:rgba(0,200,83,.10)!important}
+    .rank-3{background:rgba(66,165,245,.10)!important}
+    .footer{
+      text-align:right;
+      color:var(--muted);
+      font-size:.75rem;
+      margin-top:14px;
+    }
+    .section-title{
+      color:var(--muted);
+      font-size:.82rem;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      margin:14px 0 8px;
+      position:relative;
+      z-index:1;
+    }
+    .section-title span{color:var(--green2)}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="badge">🎾 TODOS CONTRA TODOS · 4 parejas · 6 partidos · 2 pts por victoria · tabla automática</div>
+    <h1>Panel Técnico del Torneo</h1>
+    <p>Formato liga entre 4 parejas. Cada dupla juega contra todas las demás. La clasificación se ordena por <b>puntos</b>, luego <b>diferencia de juegos</b> y después <b>juegos a favor</b>.</p>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2>1 · Parejas Confirmadas</h2>
+          <small class="mini">Formato profesional tipo panel técnico</small>
+        </div>
+        <div class="pill">Round Robin</div>
+      </div>
+      <div class="pairs-grid">
+        <div class="team-card">
+          <div class="team-n">Pareja 1</div>
+          <div class="team-name">Nacho – Migue</div>
+        </div>
+        <div class="team-card">
+          <div class="team-n">Pareja 2</div>
+          <div class="team-name">Cristobal – William</div>
+        </div>
+        <div class="team-card">
+          <div class="team-n">Pareja 3</div>
+          <div class="team-name">Daniel – Manuel</div>
+        </div>
+        <div class="team-card">
+          <div class="team-n">Pareja 4</div>
+          <div class="team-name">Mati – Martín</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>2 · Partidos</h2>
+            <small class="mini">Ingresa los juegos de cada partido para actualizar la tabla.</small>
+          </div>
+          <div class="pill">6 encuentros</div>
+        </div>
+
+        <div class="section-title"><span>Fixture</span> · Todos contra todos</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Partido</th>
+                <th class="label">Pareja 1</th>
+                <th>J1</th>
+                <th>J2</th>
+                <th class="label">Pareja 2</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-match="M1">
+                <td>1</td>
+                <td class="label">Nacho – Migue</td>
+                <td><input class="score" type="number" min="0" data-team="T1" data-match="M1"></td>
+                <td><input class="score" type="number" min="0" data-team="T2" data-match="M1"></td>
+                <td class="label">Cristobal – William</td>
+              </tr>
+              <tr data-match="M2">
+                <td>2</td>
+                <td class="label">Daniel – Manuel</td>
+                <td><input class="score" type="number" min="0" data-team="T3" data-match="M2"></td>
+                <td><input class="score" type="number" min="0" data-team="T4" data-match="M2"></td>
+                <td class="label">Mati – Martín</td>
+              </tr>
+              <tr data-match="M3">
+                <td>3</td>
+                <td class="label">Nacho – Migue</td>
+                <td><input class="score" type="number" min="0" data-team="T1" data-match="M3"></td>
+                <td><input class="score" type="number" min="0" data-team="T3" data-match="M3"></td>
+                <td class="label">Daniel – Manuel</td>
+              </tr>
+              <tr data-match="M4">
+                <td>4</td>
+                <td class="label">Cristobal – William</td>
+                <td><input class="score" type="number" min="0" data-team="T2" data-match="M4"></td>
+                <td><input class="score" type="number" min="0" data-team="T4" data-match="M4"></td>
+                <td class="label">Mati – Martín</td>
+              </tr>
+              <tr data-match="M5">
+                <td>5</td>
+                <td class="label">Nacho – Migue</td>
+                <td><input class="score" type="number" min="0" data-team="T1" data-match="M5"></td>
+                <td><input class="score" type="number" min="0" data-team="T4" data-match="M5"></td>
+                <td class="label">Mati – Martín</td>
+              </tr>
+              <tr data-match="M6">
+                <td>6</td>
+                <td class="label">Cristobal – William</td>
+                <td><input class="score" type="number" min="0" data-team="T2" data-match="M6"></td>
+                <td><input class="score" type="number" min="0" data-team="T3" data-match="M6"></td>
+                <td class="label">Daniel – Manuel</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mini">* Sistema sugerido: 2 puntos por victoria. No se consideran empates.</p>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>3 · Tabla General</h2>
+              <small class="mini">Se actualiza automáticamente</small>
+            </div>
+            <div class="pill">Ranking</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th class="label">Pareja</th>
+                  <th>PJ</th>
+                  <th>PG</th>
+                  <th>PP</th>
+                  <th>PTS</th>
+                  <th>GF</th>
+                  <th>GC</th>
+                  <th>DIF</th>
+                </tr>
+              </thead>
+              <tbody id="standings"></tbody>
+            </table>
+          </div>
+          <div class="winner">
+            🏆 Líder del torneo
+            <strong id="leader">A la espera de resultados...</strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>4 · Resumen</h2>
+              <small class="mini">Lectura rápida del formato</small>
+            </div>
+            <div class="pill">Liga</div>
+          </div>
+          <div class="section-title"><span>Reglas</span></div>
+          <p>• Cada pareja disputa <b>3 partidos</b>.</p>
+          <p>• Victoria = <b>2 puntos</b>.</p>
+          <p>• Desempates por <b>diferencia de juegos</b> y luego <b>juegos a favor</b>.</p>
+          <p>• El primer lugar termina como <b>campeón de la fase todos contra todos</b>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">Panel profesional · Todos contra todos · 4 parejas</div>
+  </div>
+
+  <script>
+    const teams = {
+      T1: { id:"T1", name:"Nacho – Migue" },
+      T2: { id:"T2", name:"Cristobal – William" },
+      T3: { id:"T3", name:"Daniel – Manuel" },
+      T4: { id:"T4", name:"Mati – Martín" }
+    };
+
+    const matches = [
+      { id:"M1", t1:"T1", t2:"T2" },
+      { id:"M2", t1:"T3", t2:"T4" },
+      { id:"M3", t1:"T1", t2:"T3" },
+      { id:"M4", t1:"T2", t2:"T4" },
+      { id:"M5", t1:"T1", t2:"T4" },
+      { id:"M6", t1:"T2", t2:"T3" }
+    ];
+
+    function parseVal(el){
+      const v = (el.value || "").trim();
+      if(v === "") return null;
+      const n = Number(v);
+      return Number.isFinite(n) && n >= 0 ? n : null;
+    }
+
+    function recalc(){
+      const stats = {};
+      Object.values(teams).forEach(t => {
+        stats[t.id] = {
+          id:t.id, name:t.name,
+          pj:0, pg:0, pp:0, pts:0, gf:0, gc:0, dif:0
+        };
+      });
+
+      matches.forEach(m => {
+        const inputs = document.querySelectorAll('input[data-match="'+m.id+'"]');
+        if(inputs.length !== 2) return;
+
+        const s1 = parseVal(inputs[0]);
+        const s2 = parseVal(inputs[1]);
+        if(s1 === null || s2 === null) return;
+
+        stats[m.t1].pj++;
+        stats[m.t2].pj++;
+        stats[m.t1].gf += s1;
+        stats[m.t1].gc += s2;
+        stats[m.t2].gf += s2;
+        stats[m.t2].gc += s1;
+
+        if(s1 > s2){
+          stats[m.t1].pg++;
+          stats[m.t2].pp++;
+          stats[m.t1].pts += 2;
+        }else if(s2 > s1){
+          stats[m.t2].pg++;
+          stats[m.t1].pp++;
+          stats[m.t2].pts += 2;
+        }
+      });
+
+      Object.values(stats).forEach(s => s.dif = s.gf - s.gc);
+
+      const sorted = Object.values(stats).sort((a,b) => {
+        if(b.pts !== a.pts) return b.pts - a.pts;
+        if(b.dif !== a.dif) return b.dif - a.dif;
+        if(b.gf !== a.gf) return b.gf - a.gf;
+        return a.name.localeCompare(b.name);
+      });
+
+      const tbody = document.getElementById("standings");
+      tbody.innerHTML = "";
+
+      sorted.forEach((s, idx) => {
+        const tr = document.createElement("tr");
+        if(idx === 0) tr.className = "rank-1";
+        if(idx === 1) tr.className = "rank-2";
+        if(idx === 2) tr.className = "rank-3";
+        tr.innerHTML = `
+          <td>${idx+1}</td>
+          <td class="label">${s.name}</td>
+          <td>${s.pj}</td>
+          <td>${s.pg}</td>
+          <td>${s.pp}</td>
+          <td><b>${s.pts}</b></td>
+          <td>${s.gf}</td>
+          <td>${s.gc}</td>
+          <td>${s.dif}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const leader = sorted[0];
+      document.getElementById("leader").textContent =
+        leader && leader.pj > 0
+          ? `${leader.name} · ${leader.pts} pts`
+          : "A la espera de resultados...";
+    }
+
+    document.querySelectorAll("input.score").forEach(inp => {
+      inp.addEventListener("input", recalc);
+    });
+
+    recalc();
+  </script>
+</body>
+</html>
